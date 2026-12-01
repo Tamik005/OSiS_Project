@@ -1,0 +1,8 @@
+{
+  "nodes": [{"id": "R", "x": 0, "y": 0}, {"id": "D", "x": 0, "y": 10}, {"id": "N1", "x": 10, "y": 0}, {"id": "N2", "x": 10, "y": 10}],
+  "edges": [{"u": "R", "v": "N1", "length_m": 10}, {"u": "N1", "v": "N2", "length_m": 10}, {"u": "N2", "v": "D", "length_m": 10}, {"u": "D", "v": "R", "length_m": 10}],
+  "cells": [{"id": "C1", "node_id": "N1", "max_mass_kg": 100, "size_m": [2, 1, 1], "access_factor": 1}, {"id": "C2", "node_id": "N2", "max_mass_kg": 100, "size_m": [2, 1, 1], "access_factor": 1.5}],
+  "receiving_node": "R",
+  "dispatch_node": "D",
+  "speed_m_s": 1
+}
