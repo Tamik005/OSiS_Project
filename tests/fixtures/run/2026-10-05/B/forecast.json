@@ -1,0 +1,3 @@
+{
+  "forecast": [{"sku": "P1", "expected_picks": 2, "period_start": "2026-10-05", "period_end": "2026-10-12"}, {"sku": "P2", "expected_picks": 1, "period_start": "2026-10-05", "period_end": "2026-10-12"}]
+}

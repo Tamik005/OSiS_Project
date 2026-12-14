@@ -1,0 +1,124 @@
+{
+  "assignments": [
+    {
+      "sku": "SKU001",
+      "cell_id": "C120"
+    },
+    {
+      "sku": "SKU002",
+      "cell_id": "C039"
+    },
+    {
+      "sku": "SKU003",
+      "cell_id": "C080"
+    },
+    {
+      "sku": "SKU004",
+      "cell_id": "C037"
+    },
+    {
+      "sku": "SKU005",
+      "cell_id": "C040"
+    },
+    {
+      "sku": "SKU006",
+      "cell_id": "C026"
+    },
+    {
+      "sku": "SKU007",
+      "cell_id": "C118"
+    },
+    {
+      "sku": "SKU008",
+      "cell_id": "C068"
+    },
+    {
+      "sku": "SKU009",
+      "cell_id": "C028"
+    },
+    {
+      "sku": "SKU010",
+      "cell_id": "C078"
+    },
+    {
+      "sku": "SKU011",
+      "cell_id": "C100"
+    },
+    {
+      "sku": "SKU012",
+      "cell_id": "C011"
+    },
+    {
+      "sku": "SKU013",
+      "cell_id": "C036"
+    },
+    {
+      "sku": "SKU014",
+      "cell_id": "C060"
+    },
+    {
+      "sku": "SKU015",
+      "cell_id": "C119"
+    },
+    {
+      "sku": "SKU016",
+      "cell_id": "C117"
+    },
+    {
+      "sku": "SKU017",
+      "cell_id": "C016"
+    },
+    {
+      "sku": "SKU018",
+      "cell_id": "C038"
+    },
+    {
+      "sku": "SKU019",
+      "cell_id": "C079"
+    },
+    {
+      "sku": "SKU020",
+      "cell_id": "C077"
+    },
+    {
+      "sku": "SKU021",
+      "cell_id": "C029"
+    },
+    {
+      "sku": "SKU022",
+      "cell_id": "C070"
+    },
+    {
+      "sku": "SKU023",
+      "cell_id": "C001"
+    },
+    {
+      "sku": "SKU024",
+      "cell_id": "C030"
+    },
+    {
+      "sku": "SKU025",
+      "cell_id": "C020"
+    },
+    {
+      "sku": "SKU026",
+      "cell_id": "C110"
+    },
+    {
+      "sku": "SKU027",
+      "cell_id": "C069"
+    },
+    {
+      "sku": "SKU028",
+      "cell_id": "C002"
+    },
+    {
+      "sku": "SKU029",
+      "cell_id": "C109"
+    },
+    {
+      "sku": "SKU030",
+      "cell_id": "C076"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Уточнение ТЗ и форматы обмена
+
+## Границы и приёмка
+
+Сохраняются CLI, GUI и обмен JSON/CSV. К существующей модели добавлены ярусы, расчёт доступа, пополнение и сравнение способов назначения. Учебные параметры приведены в README. Отдельные эксперименты с двумя машинами и деревьями не меняют основной критерий.
+
+|Проверяемое условие|Где проверить|
+|---|---|
+|Ярусы над общим узлом, 120 разных координат|data/warehouse.json, тесты bounds и axonometry|
+|Вертикаль, груз, несколько рейсов|tests/test_spatial.py, access и routes в results.json|
+|Баланс без дефицита и переполнения|stock с отдельным срезом на каждую неделю|
+|Равные входы для 6 стратегий|run/summary.csv, по шесть строк на дату|
+|Назначение и точный обход|тесты перебора, route_comparison только для A|
+|Использование прошлого при прогнозе|placement_engine/history.py, history.csv|
+|Параллельная работа и блокировки|schedules в results.json, test_locks_and_deadlines|
+|Воспроизведение|python experiment.py и python -m pytest -q|
+
+## Контракт
+
+UTF-8. Все даты начала периодов YYYY-MM-DD. Интервалы в UTC от начала включительно до начала следующей недели исключительно. Идентификаторы строковые, числовые величины в метрах, секундах, килограммах и коробках. Деление времени на 3600 выполняется только для представления в часах.
+
+- data/warehouse.json хранит nodes (id, x, y), edges (u, v, length_m), receiving_node, dispatch_node, speed_m_s, cells. Каждая ячейка имеет id, node_id, size_m из трёх размеров, max_mass_kg и access_factor. Пространственная версия добавляет x, y, z основания, level с единицы, building и equipment. Старые примеры без этих блоков работают в плоском режиме с тремя стратегиями. В стандартном CLI 30–60 позиций считаются по уникальным обслуживающим узлам.
+- data/products.json содержит products с sku, name, unit_mass_kg, unit_size_m, max_stock, pick_s и put_s. Для пространственного сравнения обязателен initial_stock. Каждая запись data/orders.json в orders содержит id, timestamp и items из sku и qty. В receipts поля id, timestamp, sku и qty. Партии положительные целочисленные. При одинаковом времени поступление учитывается первым.
+- data/placement.json и недельные placement.json содержат assignments из sku и cell_id. Каждый SKU встречается один раз, повторы ячеек запрещены. Матрица run/travel_matrix.json хранит порядок node_ids и квадратные distance_m и travel_s. Недостижимость кодируется null. vertical_s для пространственного варианта задаёт сумму подъёма и спуска по ID ячейки. Источник высоты для модели — warehouse.json.
+- run/YYYY-MM-DD/B и C содержат forecast.json со списком forecast из sku, expected_picks, period_start и period_end, а также placement.json. В C дополнительно сохраняется mlp_model.joblib. Оцениваются только папки с полными результатами обеих стратегий. После изменения исходных данных важно пересоздать все недельные файлы во избежание смешивания версий.
+- В run/results.json список results соответствует summary.csv. total_s = receiving_s + picking_s = horizontal_s + up_s + down_s + handling_s. trips включает поставки и отбор. improvement_percent = 100 × (A − T) / A в пределах недели, при нуле базы отсутствует. runtime_ms измеряет этап оценки варианта, без полного обучения. routes хранит рейсы отбора, visit_order и path_nodes, time_s только для движения, total_s с работой. placements содержит дополнительные раскладки и A. access задаёт время для одной коробки первого SKU. stock содержит opening, received, issued, closing, closing_m3. В schedules даны elapsed_s, completed_2h, completed_8h и utilization в долях.
+- run/history.csv содержит состав трёх хронологических частей (дни, заказы, поступления, окна), число SKU, validation_mae и тестовые MAE для B, C, RF, GB. Файлы operation_time.png, forecast_mae.png и history.png отображают разные показатели. Сводка run/report.md рассчитана на стандартные данные.
+

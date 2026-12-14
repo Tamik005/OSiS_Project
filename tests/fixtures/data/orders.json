@@ -1,0 +1,4 @@
+{
+  "orders": [{"id": "O1", "timestamp": "2026-10-06T09:00:00Z", "items": [{"sku": "P1", "qty": 2}, {"sku": "P2", "qty": 1}]}, {"id": "O2", "timestamp": "2026-10-08T09:00:00Z", "items": [{"sku": "P1", "qty": 1}]}],
+  "receipts": [{"id": "I1", "timestamp": "2026-10-05T08:00:00Z", "sku": "P1", "qty": 3}, {"id": "I2", "timestamp": "2026-10-05T08:30:00Z", "sku": "P2", "qty": 1}]
+}
